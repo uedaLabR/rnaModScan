@@ -8,6 +8,11 @@ the trained weights and runtime metadata. Prepared human reference BEDs and
 provenance JSON are also [included](../data/references/hg38/README.md). Supply a
 matching genome FASTA/FAI and your own sample inputs.
 
+Here, **softmasked** means that repeat bases remain in the genome sequence as
+lowercase `a/c/g/t`. The study reference matches the UCSC initial hg38 assembly.
+See [the genome download and indexing guide](../docs/SOFTMASKED_REFERENCE.md)
+for the exact file, checksums and `references.fasta` setting.
+
 ## Configure an analysis
 
 Copy `config.yaml` to an ignored local configuration, then edit it:

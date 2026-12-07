@@ -92,8 +92,9 @@ Before running prediction, provide:
 - A coordinate-sorted, indexed BAM containing Dorado MM/ML modification tags.
 - bedMethyl and its matching modkit pileup log, or an installed modkit executable
   to generate them.
-- A **softmasked FASTA and FAI matching the BAM assembly**. Lowercase `acgt`
-  supplies repeat features; chromosome names and coordinates must agree.
+- A **softmasked genome FASTA and its `.fai` index matching the BAM assembly**.
+  Repeats must retain their bases as lowercase `acgt`, which supplies the repeat
+  features. See [which reference to download and how to prepare it](docs/SOFTMASKED_REFERENCE.md).
 - A compatible final-model bundle containing `model.keras` and `run.json`.
 - The reference files listed in the selected catalog, when references are enabled.
 
@@ -269,6 +270,46 @@ See the [output flag guide and worked example](docs/OUTPUT_FLAGS.md) and the
 [prediction guide](prediction/README.md).
 
 ## Genome and reference preparation
+
+### Softmasked genome FASTA
+
+**Softmasking means representing repeat regions with lowercase `a/c/g/t` while
+keeping their nucleotide sequence.** rnaModScan reads both the sequence and a
+binary repeat flag from this one genome FASTA. An already softmasked FASTA needs
+no additional RepeatMasker run or separate repeat-annotation BED for these input
+features. Preserve the lowercase letters; converting the whole file to uppercase
+removes the repeat information.
+
+The study used a **softmasked hg38/GRCh38 reference with 455 contigs**, including
+alternative and random contigs. Its sequences and softmasking were verified
+against the UCSC initial hg38 assembly. For the same reference assembly, use
+[UCSC `hg38.fa.gz`](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz)
+from the initial release directory, rather than the changing `latest/` link.
+UCSC identifies this file as softmasked. **`hg38.fa.masked.gz` is hardmasked**:
+repeat bases are replaced with `N`, so it does not supply the same inputs.
+See the [UCSC file descriptions](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/README.txt).
+
+With `curl`, `gzip` and `samtools` installed, prepare a new genome directory:
+
+```bash
+mkdir -p reference_genomes/hg38
+cd reference_genomes/hg38
+curl --fail --location --retry 3 --output hg38.fa.gz \
+  https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
+gzip --decompress --keep hg38.fa.gz
+samtools faidx hg38.fa
+```
+
+Set `references.fasta` to the absolute path of the resulting **`hg38.fa`**;
+`hg38.fa.fai` must be beside it. Check that the assembly, contig names, lengths
+and base sequences agree with your BAM. The genome is obtained separately and
+is not included in the repository or Docker images.
+
+The [detailed reference guide](docs/SOFTMASKED_REFERENCE.md) gives checksums,
+the study reference identity and Docker paths. The modification-site catalogs
+below are a separate input from this genome FASTA.
+
+### Modification-site reference catalogs
 
 | `genome` | Database overlap | Experimental reference overlap |
 |---|---|---|

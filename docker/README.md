@@ -69,6 +69,11 @@ Produce those files using your existing modkit installation before container
 prediction. For in-container pileup, extend the image with a compatible modkit
 binary and its runtime dependencies, then enable `run_pileup` explicitly.
 
+Softmasked means repeat bases are lowercase `a/c/g/t`, with their sequence
+retained. For the study's hg38 reference, use UCSC `hg38.fa.gz`; download and
+index it as described in the [genome reference guide](../docs/SOFTMASKED_REFERENCE.md).
+Mount both the resulting `hg38.fa` and `hg38.fa.fai` in the same genome directory.
+
 ```bash
 mkdir -p configs/local docker_output
 cp docker/predict.yaml configs/local/docker-predict.yaml
