@@ -85,6 +85,28 @@ daemon was inaccessible; a fresh isolated CPU installation, saved-model smoke
 test and upstream manifest checks passed. These commands build locally and
 do not assume published container images.
 
+## Dorado models used in the study
+
+**The manuscript datasets used `inosine_m6A_2OmeA@v1`, not `@v2`.** This was
+confirmed from the raw BAM-header text saved in the completed extraction records
+for HEK293T cellular RNA, HEK293T IVT, HeLa cellular RNA and HeLa IVT.
+
+| Component | Recorded version / identifier |
+| --- | --- |
+| Dorado executable | `2.1.2+8b8fc5d` |
+| Simplex basecalling model | `rna004_sup@v6.0.0` |
+| Joint adenine modification model | `rna004_sup@v6.0.0_inosine_m6A_2OmeA@v1` |
+| Other modification models | `m5C_2OmeC@v1`, `pseU_2OmeU@v1`, `2OmeG@v1`, paired with the same simplex model |
+
+The simplex `@v6.0.0` and modification-model `@v1` are separate version numbers.
+Fixing only `sup@v6.0.0` does not fix the modification-model version: Dorado can
+select a newer compatible modification model when its version is omitted.
+For reproducibility, explicitly select each modification-model version and
+check `basecall_model` / `modbase_models` in the resulting BAM header.
+See [the model-version guide](docs/DORADO_MODELS.md) for the recorded identifiers,
+an explicitly versioned example and the header-inspection command.
+The reported rnaModScan results do not establish performance with `@v2` inputs.
+
 ## Required inputs
 
 Before running prediction, provide:

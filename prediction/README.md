@@ -15,6 +15,13 @@ for the exact file, checksums and `references.fasta` setting.
 
 ## Configure an analysis
 
+The manuscript's input BAMs used Dorado `2.1.2+8b8fc5d`, simplex model
+`rna004_sup@v6.0.0` and **`inosine_m6A_2OmeA@v1`**. Check the modification model
+as well as the simplex version when preparing new inputs; automatic selection
+can choose a newer compatible modification model. See the
+[Dorado model-version guide](../docs/DORADO_MODELS.md) for the full model set,
+explicit version selection and BAM-header inspection.
+
 Copy `config.yaml` to an ignored local configuration, then edit it:
 
 ```bash
